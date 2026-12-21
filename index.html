@@ -1,33 +1,132 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-	<title>Eran Davidovich</title>
-
-	<link rel="icon" href="favicon.ico" type="image/png" />
-
-	<link href="https://fonts.googleapis.com/css?family=Reem+Kufi|Roboto:300" rel="stylesheet">
-	<link href="https://use.fontawesome.com/releases/v5.12.0/css/all.css" rel="stylesheet">
-	<link rel="stylesheet" href="css/reset.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Eran Davidovich · Infrastructure &amp; Reliability Engineer</title>
+	<meta name="description" content="Eran Davidovich makes servers fast and keeps production boring. 20 years in production: Google, Jump Trading, Auros.">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://eran.xyz/">
+	<meta property="og:title" content="Eran Davidovich · Infrastructure &amp; Reliability Engineer">
+	<meta property="og:description" content="I make servers fast and keep production boring. 20 years of it, from Google to trading systems where every microsecond counts.">
+	<meta name="theme-color" content="#171a2e">
+	<link rel="icon" href="favicon.ico">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="css/styles.css">
-	<link rel="stylesheet" href="css/themes/white-indigo.css">
 </head>
 <body>
+<div class="wrap">
+	<nav class="mono">
+		<a href="#top">eran.xyz</a>
+		<span class="links">
+			<a href="#work">work</a><a href="#experience">experience</a><a href="#stack">stack</a><a href="#contact">contact</a><a class="k" href="#" data-open-menu aria-label="Open command menu"><kbd>⌘K</kbd></a>
+		</span>
+	</nav>
+
 	<main>
-		<div class="intro">Hi 👋</div>
-		<div class="intro">I'm Eran Davidovich</div>
-		<div class="tagline">Site Reliability Engineer at Jump Trading LLC</div>
-            <p>
-                Previously at Google, Riskified, Karhoo and more...<br>
-            </p>
-		<div class="icons-social">
-			<a target="_blank" href="https://github.com/erancx"><i class="fab fa-github"></i></a>
-			<a target="_blank" href="https://twitter.com/eranxyz"><i class="fab fa-twitter"></i></a>
-			<a target="_blank" href="https://www.linkedin.com/in/erandavidovich"><i class="fab fa-linkedin"></i></a>
-    </div>
+		<section class="hero" id="top">
+			<svg viewBox="0 0 320 140" preserveAspectRatio="none" aria-hidden="true"><polyline vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="1.5" points="0,40 18,70 30,30 46,90 62,50 80,100 96,60 112,98 128,104 150,102 175,106 200,104 230,105 260,104 290,105 320,104"/></svg>
+			<div class="prompt mono">~ $ whoami</div>
+			<h1>Eran Davidovich</h1>
+			<p class="lede">I make servers fast and keep production <em>boring</em>. <em>20 years</em> of it, from Google to trading systems where every microsecond counts.</p>
+			<div class="btns mono">
+				<a class="btn p" href="mailto:eran@eran.xyz">say hi →</a>
+				<a class="btn s" href="#" data-open-menu>⌘K &nbsp;explore</a>
+			</div>
+			<div class="stats mono">
+				<div class="stat"><b>30 → 1000s</b><span>deploys a day<br>at Google</span></div>
+				<div class="stat"><b>−60%</b><span>infra overhead<br>one platform, cloud and metal</span></div>
+				<div class="stat"><b>+20%</b><span>more orders<br>after kernel tuning</span></div>
+				<div class="stat"><b>&lt;1ms</b><span>to sign a transaction<br>keys in an enclave</span></div>
+			</div>
+		</section>
+
+		<section id="work">
+			<h2>Selected work</h2>
+			<div class="work">
+				<article class="case">
+					<div class="tag">google · sre</div>
+					<h3>Ship a lot, break nothing</h3>
+					<dl>
+						<dt>challenge</dt><dd>Going from about 30 deploys a day to thousands. Nobody can check that many by hand.</dd>
+						<dt>approach</dt><dd>I led the project and built canary tooling. Every new version gets a little real traffic first. If it looks bad, it goes no further.</dd>
+					</dl>
+				</article>
+				<article class="case">
+					<div class="tag">platform · kubernetes</div>
+					<h3>One platform for cloud and metal</h3>
+					<dl>
+						<dt>challenge</dt><dd>Trading needs its own fast hardware. Everything else is happier in the cloud. Two setups means double the work.</dd>
+						<dt>approach</dt><dd>One Kubernetes platform on Talos Linux and EKS. Servers install themselves over PXE, Go operators do the boring bits, Cilium and BGP move the packets, ArgoCD ships it.</dd>
+					</dl>
+				</article>
+				<article class="case">
+					<div class="tag">linux · performance</div>
+					<h3>Chasing microseconds</h3>
+					<dl>
+						<dt>challenge</dt><dd>In trading, the slow moments hurt more than the average. Tiny bits of OS noise hide where normal graphs can't see them.</dd>
+						<dt>approach</dt><dd>I wrote eBPF tools to catch the jitter inside the kernel, then got rid of it: custom kernels, pinned CPUs, scheduler and NUMA tuning.</dd>
+					</dl>
+				</article>
+				<article class="case">
+					<div class="tag">security</div>
+					<h3>Keys that never leave the box</h3>
+					<dl>
+						<dt>challenge</dt><dd>Sign transactions in under a millisecond, and never let the keys touch the host.</dd>
+						<dt>approach</dt><dd>Key management inside AWS Nitro Enclaves. KMS hands over a key only after the enclave proves who it is.</dd>
+					</dl>
+				</article>
+			</div>
+		</section>
+
+		<aside class="cta">
+			<p>Want production to be boring?</p>
+			<a class="btn p mono" href="mailto:eran@eran.xyz">say hi →</a>
+		</aside>
+
+		<section id="experience">
+			<h2>Experience</h2>
+			<div>
+				<div class="row"><span class="y">2025..now</span><span class="c">Auros Global</span><span class="r">Senior DevOps. Ran infra and platform, cloud and bare metal</span></div>
+				<div class="row"><span class="y">2021..2025</span><span class="c">Jump Trading</span><span class="r">SRE. HFT and crypto. Fast Linux, Solana, Pyth</span></div>
+				<div class="row"><span class="y">2017..2021</span><span class="c">Google</span><span class="r">SRE. Huge distributed systems, lots of deploys</span></div>
+				<div class="row"><span class="y">2016..2017</span><span class="c">Riskified</span><span class="r">DevOps Lead. AWS, moved Docker to Kubernetes</span></div>
+				<div class="row"><span class="y">2013..2016</span><span class="c">XtremIO (EMC²)</span><span class="r">DevOps Lead. 10,000+ servers, a team of five</span></div>
+				<div class="row"><span class="y">2006..2013</span><span class="c">Comverse · Kiwinet</span><span class="r">Linux. Where it all started</span></div>
+			</div>
+		</section>
+
+		<section id="stack">
+			<h2>Stack</h2>
+			<div class="stack">
+				<div><h3>platform</h3><div class="chips"><span>Kubernetes</span><span>Talos</span><span>AWS / EKS</span><span>GCP</span><span>Terraform</span><span>Pulumi</span><span>ArgoCD</span></div></div>
+				<div><h3>linux &amp; performance</h3><div class="chips"><span>custom kernels</span><span>eBPF</span><span>CPU isolation</span><span>NUMA</span><span>bare metal</span><span>PXE</span></div></div>
+				<div><h3>network · observability · code</h3><div class="chips"><span>Cilium</span><span>BGP</span><span>Prometheus</span><span>Grafana</span><span>ClickHouse</span><span>Go</span><span>Python</span></div></div>
+			</div>
+		</section>
 	</main>
+
+	<footer id="contact">
+		<h2>Say hi.</h2>
+		<div class="btns mono">
+			<a class="btn p" href="mailto:eran@eran.xyz">eran@eran.xyz</a>
+			<a class="btn s" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/erandavidovich">LinkedIn</a>
+			<a class="btn s" target="_blank" rel="noopener noreferrer" href="https://github.com/erancx">GitHub</a>
+		</div>
+		<div class="meta mono">uptime 20y · 0 pages tonight</div>
+	</footer>
+</div>
+
+<dialog class="menu mono" id="menu" aria-label="Command menu">
+	<input id="menu-input" placeholder="type a command…" aria-label="Command" autocomplete="off" spellcheck="false">
+	<div id="menu-list" role="listbox"></div>
+	<div id="menu-out" aria-live="polite"></div>
+</dialog>
+
+<div class="toast mono" id="toast" role="status" hidden></div>
+
+<script src="js/main.js"></script>
 </body>
 </html>
