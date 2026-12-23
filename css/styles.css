@@ -40,9 +40,30 @@ h1 { font-size: 52px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 14p
 h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 24px; }
 
 /* hero */
-.hero { border-top: 0; position: relative; text-align: center; padding-top: 96px; }
-.hero svg { position: absolute; left: 0; right: 0; top: 290px; width: 100%; height: 120px; opacity: .12; pointer-events: none; color: var(--sand); }
-.hero > *:not(svg) { position: relative; }
+.hero { border-top: 0; text-align: center; padding-top: 72px; padding-bottom: 28px; }
+.hero .btns { margin-bottom: 32px; }
+.metric {
+	position: relative;
+	opacity: .25;
+}
+.metric svg {
+	display: block;
+	width: 100%;
+	height: 90px;
+	color: var(--sand);
+	mask-image: linear-gradient(to right, transparent, black 12%, black 90%, transparent);
+}
+.metric::after {
+	content: "";
+	position: absolute;
+	right: calc(6% - 3px);
+	bottom: 12px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--sand);
+	box-shadow: 0 0 0 4px #f2c48d24;
+}
 .prompt { color: var(--sand); font-size: 12px; margin-bottom: 18px; }
 .role { font-size: 17px; color: var(--sand); margin: 0 0 14px; }
 .lede { font-size: 19px; line-height: 1.55; color: var(--mute); max-width: 620px; margin: 0 auto 30px; }
