@@ -15,14 +15,14 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="css/styles.css?v=5">
+	<link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
 <div class="wrap">
 	<nav class="mono">
 		<a href="#top">eran.xyz</a>
 		<span class="links">
-			<a href="#work">work</a><a href="#skills">skills</a><a href="#experience">experience</a><a href="#contact">contact</a><a class="k" href="#" data-open-menu aria-label="Open command menu"><kbd>⌘K</kbd></a>
+			<a href="#work">work</a><a href="#skills">skills</a><a href="#experience">experience</a><a href="#contact">contact</a><button class="k" type="button" data-open-menu aria-label="Open command menu"><kbd>⌘K</kbd></button>
 		</span>
 	</nav>
 
@@ -34,7 +34,7 @@
 			<p class="lede">I make servers fast and keep production boring. <em>20 years</em> of it, from Google to trading systems where every microsecond counts.</p>
 			<div class="btns mono">
 				<a class="btn p" href="mailto:eran@eran.xyz">say hi →</a>
-				<a class="btn s" href="#" data-open-menu><span class="keys">⌘K &nbsp;</span>explore</a>
+				<button class="btn s" type="button" data-open-menu><span class="keys">⌘K &nbsp;</span>explore</button>
 			</div>
 			<div class="metric" aria-hidden="true">
 				<svg viewBox="0 0 600 90" preserveAspectRatio="none">
@@ -75,7 +75,7 @@
 					<div class="tag">google · sre</div>
 					<h3>Ship a lot, break nothing</h3>
 					<p class="result"><b class="mono">30 → 1000s</b> deploys a day</p>
-					<p>Nobody can check thousands of deploys by hand. So every new version gets a little real traffic first. If it looks bad, it goes no further.</p>
+					<p>I led the project and built tools that check each new version on a little real traffic first. If it looks bad, it goes no further.</p>
 				</article>
 				<article class="case">
 					<div class="tag">auros · platform</div>
@@ -93,7 +93,7 @@
 					<div class="tag">auros · security</div>
 					<h3>Keys that never leave the box</h3>
 					<p class="result"><b class="mono">&lt;1ms</b> to sign a transaction</p>
-					<p>Signing has to be fast, and nobody should be able to touch the keys, not even us. So they live in a locked space that has to prove who it is first.</p>
+					<p>Signing has to be fast, and nobody should be able to touch the keys, not even us. I designed it so keys stay isolated and only verified code can use them.</p>
 				</article>
 			</div>
 		</section>
@@ -118,7 +118,7 @@
 		<section id="experience">
 			<h2>Experience</h2>
 			<div>
-				<div class="row"><span class="y">2025..now</span><span class="c">Auros Global</span><span class="r">Senior DevOps. Ran infra and platform, cloud and bare metal</span></div>
+				<div class="row"><span class="y">2025..now</span><span class="c">Auros Global</span><span class="r">Senior DevOps. Run infra and platform, cloud and bare metal</span></div>
 				<div class="row"><span class="y">2021..2025</span><span class="c">Jump Trading</span><span class="r">SRE. HFT and crypto. Fast Linux, Solana, Pyth</span></div>
 				<div class="row"><span class="y">2017..2021</span><span class="c">Google</span><span class="r">SRE. Huge distributed systems, lots of deploys</span></div>
 				<div class="row"><span class="y">2016..2017</span><span class="c">Riskified</span><span class="r">DevOps Lead. AWS, moved Docker to Kubernetes</span></div>
